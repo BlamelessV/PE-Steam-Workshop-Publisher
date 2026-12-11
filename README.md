@@ -1,3 +1,6 @@
+
+<img width="1614" height="863" alt="image" src="https://github.com/user-attachments/assets/f953c0c9-d9c2-439a-98ea-5a7fe64c88d8" />
+
 ## EN
 **PE Publisher v1.0.0** is a standalone desktop utility styled after the in-game UI for packaging, inspecting, and publishing **Project Exhibitionist** mods (AppID `4688700`) to Steam Workshop.
 
