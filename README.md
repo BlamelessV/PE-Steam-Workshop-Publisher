@@ -1,46 +1,29 @@
-# PE Publisher — Project Exhibitionist Steam Workshop Tool
+## EN
+**PE Publisher v1.0.0** is a standalone desktop utility styled after the in-game UI for packaging, inspecting, and publishing **Project Exhibitionist** mods (AppID `4688700`) to Steam Workshop.
 
-Десктопная утилита в стиле игры **Project Exhibitionist** (вдохновлённая `gmpublisher`) для подготовки, анализа, публикации и обновления модов в **Steam Workshop** (AppID `4688700`).
+### Features
+- Dual publishing engine: direct upload via **Steamworks SDK** (using your running Steam client) or **SteamCMD** (`workshop.vdf`).
+- Automatic folder scanning: reads `manifest.json` / `mod.json`, detects the entry `.dll`, and validates the 1 MB Steam preview image limit.
+- Built-in **Size Analyzer** with extension breakdown and file search before upload.
+- **My Mods** draft library storing Workshop IDs, versions, and release notes for one-click updates.
+- Full **RU / EN** interface switching.
 
----
-
-## Возможности / Features
-
-- **Прямая загрузка через Steamworks SDK (`steamworks.js`)** — публикация и обновление модов без повторного ввода пароля при запущенном клиенте Steam.
-- **Резервный движок SteamCMD (`.vdf`)** — автоматическая генерация `workshop.vdf` и `publish_steamcmd.bat` с живым логом загрузки.
-- **Автосканирование папки мода** — чтение `manifest.json` / `mod.json`, поиск главного `.dll` и обложки, проверка лимита Steam (до 1 МБ).
-- **Анализатор размера** — разбивка веса мода по расширениям и поиск по дереву файлов перед публикацией.
-- **Библиотека модов** — хранение черновиков, версий (`modVersion`, `gameVersion`), тегов и Workshop ID для обновлений в 1 клик.
-- **Интерфейс RU / EN** — оформление в стиле внутриигровых экранов «Моды» и «Мастерская».
-
----
-
-## Быстрая сборка `.exe` на Windows
-
-1. Установите **Node.js 20+** (LTS).
-2. Распакуйте репозиторий в папку с латинским путём (например, `C:\Projects\pe-publisher`).
-3. Запустите `build-exe.bat` или выполните вручную:
-   ```bash
-   npm install
-   npm run dist:win
-   ```
-4. Готовый установщик (`NSIS`) и портативный `.exe` появятся в папке `release\`.
-
-## Автоматическая сборка на GitHub
-
-В репозиторий включён workflow `.github/workflows/release.yml`:
-1. Залейте проект в свой GitHub-репозиторий.
-2. Создайте и отправьте тег релиза:
-   ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
-3. GitHub Actions автоматически соберёт `.exe` на `windows-latest` и прикрепит файлы к странице **Releases**.
+### Installation (Windows)
+- **Installer:** `PE Publisher-Setup-1.0.0-x64.exe`
+- **Portable:** `PE Publisher-Portable-1.0.0-x64.exe`
 
 ---
 
-## Примечания по публикации в Steam
+## RU
+**PE Publisher v1.0.0** — утилита в стиле внутриигрового интерфейса для подготовки, анализа и публикации модов игры **Project Exhibitionist** (AppID `4688700`) в Steam Workshop.
 
-- **Steamworks SDK**: клиент Steam должен быть запущен и авторизован на том же ПК, а на аккаунте должна быть игра **Project Exhibitionist** (`4688700`).
-- **SteamCMD**: укажите путь к `steamcmd.exe` и логин Steam в разделе «Настройки».
-- Подготовленные тексты для страницы GitHub Release и Steam Workshop находятся в `github/RELEASE_NOTES.md`, `github/HOW_TO_RELEASE.md` и `steam-workshop/WORKSHOP_PAGE.md`.
+### Возможности
+- Загрузка и обновление модов через **Steamworks SDK** (при запущенном клиенте Steam) или **SteamCMD** (`workshop.vdf`).
+- Автоматическое чтение `manifest.json` / `mod.json`, определение главного `.dll` и проверка обложки (лимит Steam до 1 МБ).
+- Встроенный **Анализатор размера** по типам файлов и путям перед публикацией.
+- Библиотека **Мои моды** с сохранением Workshop ID, версий и истории изменений.
+- Интерфейс на русском и английском языках (`RU / EN`).
+
+### Установка (Windows)
+- **Установщик:** `PE Publisher-Setup-1.0.0-x64.exe`
+- **Портативная версия:** `PE Publisher-Portable-1.0.0-x64.exe`
