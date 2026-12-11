@@ -1,0 +1,11 @@
+"workshopitem"
+{
+	"appid"		"4688700"
+	"publishedfileid"		"0"
+	"contentfolder"		"C:\\Mods\\ProjectExhibitionist\\MyMod"
+	"previewfile"		"C:\\Mods\\ProjectExhibitionist\\MyMod\\preview.png"
+	"visibility"		"0"
+	"title"		"My Project Exhibitionist Mod"
+	"description"		"Mod description"
+	"changenote"		"Initial release v1.0.0"
+}

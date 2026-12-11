@@ -1,0 +1,45 @@
+appId: com.pepublisher.workshop
+productName: PE Publisher
+copyright: Copyright © 2026 Project Exhibitionist Modding Community
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist-renderer/**/*
+  - dist-electron/**/*
+  - build/icon.png
+  - package.json
+asarUnpack:
+  - node_modules/steamworks.js/**/*
+extraMetadata:
+  main: dist-electron/main.js
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: "${productName}-Setup-${version}-${arch}.${ext}"
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+portable:
+  artifactName: "${productName}-Portable-${version}-${arch}.${ext}"
+linux:
+  icon: build/icon.png
+  target:
+    - AppImage
+  category: Utility
+mac:
+  icon: build/icon.png
+  target:
+    - dmg
+  category: public.app-category.developer-tools
