@@ -1,28 +1,15 @@
-# PE Publisher v1.0.0
+# PE Publisher 1.1.0
 
-Утилита для публикации, обновления и анализа модов игры **Project Exhibitionist** (Steam AppID `4688700`) в стиле внутриигрового интерфейса.
+- Переработан экран публикации: сведения о моде, состав пакета и проверка перед отправкой находятся в одном месте. Черновики доступны отдельно.
+- Добавлена проверка `pe-mod.json` по правилам Project Exhibitionist 3.0.0 (Steam build 27421425).
+- Оставлен один способ публикации: через Steamworks SDK и клиент Steam. Новые записи по умолчанию приватные.
+- Интерфейс доступен на русском, английском и французском.
 
-## Что нового в v1.0.0
-- Публикация и обновление модов в Steam Workshop через **Steamworks SDK** и **SteamCMD**.
-- Автоматическое чтение `manifest.json` / `mod.json`, определение `.dll`-файла и проверка размера обложки (до 1 МБ).
-- Встроенный **Анализатор** веса ассетов по типам файлов и путям.
-- Менеджер черновиков **Мои моды** с сохранением Workshop ID для последующих обновлений.
-- Полная поддержка русского и английского языков (`RU / EN`).
+Проверка формата не заменяет тестирование мода в игре.
 
-## Установка (Windows)
-- **Установщик:** скачайте `PE Publisher-Setup-1.0.0-x64.exe` и запустите установку.
-- **Портативная версия:** запустите `PE Publisher-Portable-1.0.0-x64.exe` без установки.
-- Для публикации в режиме **Steamworks SDK** держите клиент Steam запущенным на этом же ПК.
+## English
 
----
-
-# PE Publisher v1.0.0 (EN)
-
-A Steam Workshop publishing and mod analysis utility for **Project Exhibitionist** (AppID `4688700`), styled after the in-game Workshop UI.
-
-## Highlights
-- Publish and update Workshop items via **Steamworks SDK** or **SteamCMD** (`.vdf`).
-- Automatic `manifest.json`, `.dll` entry detection, and 1 MB Steam preview image validation.
-- Built-in **Size Analyzer** with extension breakdown and file search.
-- Local **My Mods** draft library storing Workshop IDs and changelogs.
-- Full **RU / EN** localization.
+- One publishing workspace for listing details, package inspection and final review.
+- Validates `pe-mod.json` against Project Exhibitionist 3.0.0 package rules.
+- Publishes only through the Steamworks SDK. New listings default to Private.
+- English, Russian and French interface.

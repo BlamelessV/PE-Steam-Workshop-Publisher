@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "name": "My Project Exhibitionist Mod",
+  "version": "1.0.0",
+  "entryAssembly": "MyMod.dll",
+  "entryType": "MyMod.Entry",
+  "requiredWorkshopItems": []
+}
