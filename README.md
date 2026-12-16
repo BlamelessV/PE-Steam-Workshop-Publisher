@@ -1,53 +1,44 @@
-# English
+# PE Publisher
 
-**Prepare, validate and publish Project Exhibitionist mods to Steam Workshop.**
+Steam Workshop publishing for **Project Exhibitionist** · **Windows x64** · **EN / RU / FR**
 
-Steam AppID `4688700` · Game package target **3.0.0** · Workshop manifest/API **1**
-**[Downloads](https://github.com/BlamelessV/PE-Steam-Workshop-Publisher/releases)** · [Русский](#русский) · [Manifest example](steam-workshop/pe-mod.example.json)
+[**Download v1.1.0**](https://github.com/BlamelessV/PE-Steam-Workshop-Publisher/releases/tag/v1.1.0) · [English](#english) · [Русский](#русский) · [Build from source](#build-from-source)
 
-![PE Publisher workspace: package checks, listing fields and a private Steamworks submission in a sample mod](github/publisher-workspace.png)
+![PE Publisher showing a sample mod and the review step before sending it to Steam Workshop](github/publisher-workspace.png)
 
-## Publish a mod
+## English
 
-1. Open a mod folder that contains `pe-mod.json` at its root.
-2. Review the package checks and file sizes. Add a preview image and fill in the Workshop listing.
-3. For an update, use the item's existing Workshop ID. For a new item, Private is the default.
-4. Sign in to the desktop Steam client, review the final details, then submit from PE Publisher.
+Check your mod files, prepare a Workshop listing, and review it before publishing through the desktop Steam client. Choose **Setup** to install PE Publisher or **Portable** to run it without installing.
 
-**Steamworks SDK is the only publishing method.** The game itself does not need to be open. The browser preview cannot publish. Drafts are stored locally. Interface languages: English, Русский and Français.
+1. Open a mod folder with [`pe-mod.json`](steam-workshop/pe-mod.example.json) at its root. Review the package checks and file sizes.
+2. Add a cover image and fill in the Workshop listing. New items are **Private** by default. To update an item, enter its existing **Workshop ID**.
+3. Sign in to the desktop Steam client, review the submission, and publish from PE Publisher. You can save the listing as a local draft instead.
 
-A data-only package without DLLs can be listed with a warning; the game will not load it as a standalone code mod.
+Publishing uses **Steamworks SDK** only. The game doesn’t need to be open. The browser preview can’t publish.
 
-The desktop publisher checks the package against the manifest rules of game build **27421425**. That does not certify that a mod works in-game. See the [example manifest](steam-workshop/pe-mod.example.json); replace its example version, DLL and C# entry type with your own.
+Package checks target **Project Exhibitionist 3.0.0** (Steam AppID `4688700`, build `27421425`, Workshop manifest/API `1`). Replace the sample DLL, entry type, and version with your own. Data-only packages without DLLs can be listed with a warning; the game won’t load them as standalone code mods. A passing package check does not test the mod in-game.
 
 ## Русский
 
-**PE Publisher** проверяет папку мода Project Exhibitionist и публикует её в Steam Workshop через запущенный клиент Steam. Игра для публикации не нужна.
+Проверьте файлы мода, заполните карточку и отправьте её в Steam Workshop через настольный клиент Steam. В релизе есть **Setup** для установки и **Portable** для запуска без установки.
 
-1. Выберите папку с `pe-mod.json` в корне.
-2. Проверьте состав пакета и размер файлов, добавьте обложку и заполните карточку Workshop.
-3. Для обновления укажите существующий Workshop ID. Новая публикация по умолчанию приватная.
-4. Проверьте итоговые данные перед отправкой. Черновики хранятся локально.
+1. Откройте папку с [`pe-mod.json`](steam-workshop/pe-mod.example.json) в корне. Проверьте состав пакета и размер файлов.
+2. Добавьте обложку и заполните карточку. Новая публикация по умолчанию приватная. Чтобы обновить существующую запись, укажите её **Workshop ID**.
+3. Войдите в настольный клиент Steam, проверьте данные и отправьте карточку из PE Publisher. Если пока не готовы публиковать, сохраните локальный черновик.
 
-Пакет данных без DLL можно опубликовать после предупреждения: игра не загрузит его как самостоятельный мод.
+Публикация работает только через **Steamworks SDK**. Игру запускать не нужно. В браузере можно проверить пакет, но нельзя отправить его в Steam.
 
-Утилита проверяет формат пакета для **Project Exhibitionist 3.0.0 (сборка 27421425)**, но не запускает мод в игре. Для проверки своего пакета используйте [пример манифеста](steam-workshop/pe-mod.example.json). Интерфейс доступен на русском, английском и французском.
+Проверка рассчитана на **Project Exhibitionist 3.0.0**, сборку `27421425`. В примере манифеста замените версию, DLL и тип точки входа своими. Пакеты данных без DLL можно опубликовать после предупреждения, но игра не загрузит их как самостоятельные моды с кодом. Проверка формата не заменяет тестирование мода в игре.
+
 ## Build from source
 
-Use Node.js 24 and Windows x64 for the Windows packages.
+Use **Node.js 24** and **Windows x64** for the installer and portable build.
 
 ```sh
 npm ci --ignore-scripts
 npm test
-npm run build
-```
-
-For the Windows installer and portable package:
-
-```sh
 node node_modules/electron/install.js
 npm run dist:win
 ```
 
-Built files are under `release/`. See the [release checklist](github/HOW_TO_RELEASE.md).
-
+`npm run dist:win` builds the app and puts the installer and portable executable in `release/`. For a build without packaging, use `npm run build`. See the [release checklist](github/HOW_TO_RELEASE.md).
