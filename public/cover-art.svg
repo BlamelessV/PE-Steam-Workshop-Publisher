@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 328" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#322655"/><stop offset=".48" stop-color="#945486"/>
+      <stop offset=".74" stop-color="#fa899f"/><stop offset="1" stop-color="#ffc995"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffebba"/><stop offset="1" stop-color="#f89bae"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#e180a9"/><stop offset="1" stop-color="#392a58"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffbf9b" stop-opacity=".85"/><stop offset="1" stop-color="#f98aac" stop-opacity="0"/></radialGradient>
+    <pattern id="stars" width="157" height="90" patternUnits="userSpaceOnUse">
+      <path d="M92 59h2M58 31h1M124 38h1M18 65h2M29 20h1M132 13h2M77 80h1" stroke="#fff4e1" stroke-width="1.5" opacity=".65"/>
+    </pattern>
+    <pattern id="windows" width="23" height="32" patternUnits="userSpaceOnUse">
+      <path d="M3 5h4m9 0h3m-9 7h3m-3 7h3m-10 7h4" stroke="#ffae8b" stroke-width="2.4" opacity=".78"/>
+    </pattern>
+    <path id="city" d="M0 164h24v34h9v-53h33v13h9v51h9v-18h26v12h17v-39h12v-6h10v6h6v62h16v-23h10v-11h16v9h5v30h8v-54h29v54h22v-11h45v25h13v-10h35v-8h32v10h21v-16h12v-20h17v20h4v11h10v-8h40v-38h26v-5h7v5h5v38h9v-23h12v-42h29v35h16v-18h24v25h8v-53h23v117H0Z"/>
+    <path id="tower" d="M0 286V121h28v18h9v-11h8v11h5v89h31v-9h24v9h9v19h61v10h16v29zm640 16V108h-31v-9h-10v9h-13v106h-15v18h-4v-44h-34v54h-23v20h-45v40z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v328H0z"/>
+  <path fill="url(#stars)" d="M0 0h640v115H0z"/>
+  <circle cx="458" cy="142" r="152" fill="url(#glow)"/>
+  <circle cx="458" cy="142" r="79" fill="url(#sun)"/>
+  <path d="M0 117h133l-47 4H0zm289-38h151l-49 3H282zm67 47h66l-10 4h-90zm130-22h154v5H496zm-62 56h219v8H408zM90 95h124l-50 3H62z" fill="#ee91ac" opacity=".75"/>
+  <path d="M0 157 55 142l28 12 51 9 42 13 34-4 89 30 55-4 58 26 12-4 48-15 47 4 54-19 31 5 36-14v80H0Z" fill="#9e557f"/>
+  <path d="M0 212 83 180l45 18 82 20 85 12 51-6 28 2 36-10 19-9 63 8 95-44 53 6v83H0Z" fill="#734477"/>
+  <path d="M145 160v-46m4 49v-24m68 40v-18m285 25v-37m55 19v-33" stroke="#533665" stroke-width="2"/>
+  <path d="M145 111v4m357 31v4" stroke="#ffada9" stroke-width="3"/>
+  <use href="#city" fill="#51315f"/><use href="#city" fill="url(#windows)"/>
+  <path fill="url(#water)" d="M0 257h640v71H0z"/>
+  <path d="M298 260h173m-111 5h56m-20 8h79m-127 8h108m-40 9h65m-91 6h42m16 5h44m-128 8h61m-170-39h56m-12 18h67m-168 6h37m39 11h30" stroke="#ffc2ae" stroke-width="3" opacity=".65"/>
+  <use href="#tower" fill="#251e3d"/><use href="#tower" fill="url(#windows)" opacity=".55"/>
+  <path d="M0 239h99v16h106v20h56v17h53v15l-159-5 72 26H0zm640 10h-70v16h-44v23h-45v11h-15l-24 29h198z" fill="#211935"/>
+  <path d="M0 37q130 89 259-4M0 38q143 103 259-5m268-33q60 65 113 68" stroke="#261d40" stroke-width="2" opacity=".85"/>
+  <path d="M257 33Q125 179 0 58m259-25L299 0M258 32 281 0" stroke="#261d40" stroke-width="1.2" opacity=".8"/>
+  <path d="m248 31 21 3m-12 0-3 27" stroke="#261d40" stroke-width="4"/>
+  <path d="M211 50q8 3 12 9 2-7 11-11m-50 14q7 2 10 7 2-6 10-10" stroke="#382447" stroke-width="2.5"/>
+  <path d="M0 296h236m-236 9h236m-220-7v30m52-30v30m52-30v30m52-30v30m52-30v30m278-23h148m-136 1v22m55-22v22m55-22v22" stroke="#161328" stroke-width="5"/>
+</svg>

@@ -1,49 +1,19 @@
-import { contextBridge, ipcRenderer } from 'electron';
-
-export interface DesktopPublishRequest {
-  engine: 'steamworks' | 'steamcmd';
-  appId: number;
-  publishedFileId?: string;
-  contentFolder: string;
-  previewFile: string;
-  title: string;
-  description: string;
-  tags: string[];
-  visibility: 0 | 1 | 2 | 3;
-  changeNote: string;
-  steamCmdPath?: string;
-  steamUsername?: string;
-}
-
-export interface DesktopScannedFile {
-  relativePath: string;
-  name: string;
-  extension: string;
-  size: number;
-}
-
-export interface DesktopFolderScanResult {
-  folderPath: string;
-  folderName: string;
-  totalSize: number;
-  fileCount: number;
-  files: DesktopScannedFile[];
-  detectedManifest?: Record<string, unknown> | null;
-  detectedPreviewPath?: string | null;
-}
+import { contextBridge, ipcRenderer, webUtils } from 'electron';
+import type { Language } from './manifest.js';
+import type { DesktopPublishRequest, PublishResult } from './publish.js';
+import type { scanModFolder } from './scan.js';
 
 contextBridge.exposeInMainWorld('electronAPI', {
   isDesktop: true,
   platform: process.platform,
-  selectModFolder: (): Promise<string | null> => ipcRenderer.invoke('dialog:selectModFolder'),
-  selectPreviewImage: (): Promise<{ path: string; size: number; dataUrl: string } | null> =>
-    ipcRenderer.invoke('dialog:selectPreviewImage'),
-  selectSteamCmdExecutable: (): Promise<string | null> => ipcRenderer.invoke('dialog:selectSteamCmd'),
-  scanModFolder: (folderPath: string): Promise<DesktopFolderScanResult> =>
-    ipcRenderer.invoke('fs:scanModFolder', folderPath),
-  publishWorkshopItem: (
-    payload: DesktopPublishRequest
-  ): Promise<{ success: boolean; publishedFileId?: string; workshopUrl?: string; error?: string }> =>
+  getPathForFile: (file: File): string => webUtils.getPathForFile(file),
+  selectModFolder: (language?: Language): Promise<string | null> =>
+    ipcRenderer.invoke('dialog:selectModFolder', language),
+  selectPreviewImage: (language?: Language): Promise<{ path: string; size: number; dataUrl: string } | null> =>
+    ipcRenderer.invoke('dialog:selectPreviewImage', language),
+  scanModFolder: (folderPath: string, language?: Language): ReturnType<typeof scanModFolder> =>
+    ipcRenderer.invoke('fs:scanModFolder', folderPath, language),
+  publishWorkshopItem: (payload: DesktopPublishRequest): Promise<PublishResult> =>
     ipcRenderer.invoke('steam:publish', payload),
   openExternalUrl: (url: string): Promise<void> => ipcRenderer.invoke('shell:openExternal', url),
   onPublishLog: (callback: (line: string) => void): (() => void) => {

@@ -1,34 +1,11 @@
-export const PE_APP_ID = 4688700;
+import type { Language } from '../utils/i18n';
 
 export type WorkshopVisibility = 0 | 1 | 2 | 3;
 
-export type PublishEngine = 'steamworks' | 'steamcmd';
-
 export const PE_WORKSHOP_TAGS = [
-  'Character',
-  'Clothing',
-  'Outfit',
-  'Map',
-  'Gameplay',
-  'Animation',
-  'UI',
-  'Texture',
-  'Audio',
-  'Script',
-  'Harmony',
-  'Utility',
+  'Character', 'Clothing', 'Outfit', 'Map', 'Gameplay', 'Animation',
+  'UI', 'Texture', 'Audio', 'Script', 'Harmony', 'Utility',
 ] as const;
-
-export const VISIBILITY_OPTIONS: Array<{
-  value: WorkshopVisibility;
-  label: string;
-  hint: string;
-}> = [
-  { value: 0, label: 'Публичный', hint: 'Виден всем пользователям в Мастерской Steam' },
-  { value: 1, label: 'Для друзей', hint: 'Доступен только вам и вашим друзьям в Steam' },
-  { value: 2, label: 'Скрытый', hint: 'Виден только вам (черновик для тестирования)' },
-  { value: 3, label: 'По ссылке', hint: 'Не отображается в поиске, открывается по прямой ссылке' },
-];
 
 export interface ScannedModFile {
   relativePath: string;
@@ -47,6 +24,10 @@ export interface ModFolderSummary {
   detectedPreviewDataUrl: string | null;
   detectedPreviewSize: number | null;
   detectedPreviewName: string | null;
+  scanLanguage?: Language;
+  errors?: string[];
+  warnings?: string[];
+  detectedPreviewPath?: string | null;
   detectedDllName?: string | null;
 }
 
@@ -71,17 +52,11 @@ export interface ModDraft {
 }
 
 export interface AppSettings {
-  appId: number;
-  defaultEngine: PublishEngine;
-  steamCmdPath: string;
-  steamUsername: string;
   autoReadManifest: boolean;
-  showHeartPattern: boolean;
-  language: 'ru' | 'en';
+  language: Language;
 }
 
 export interface DesktopPublishRequest {
-  engine: PublishEngine;
   appId: number;
   publishedFileId?: string;
   contentFolder: string;
@@ -91,31 +66,25 @@ export interface DesktopPublishRequest {
   tags: string[];
   visibility: WorkshopVisibility;
   changeNote: string;
-  steamCmdPath?: string;
-  steamUsername?: string;
+  language: Language;
+}
+
+export interface PublishResult {
+  success: boolean;
+  publishedFileId?: string;
+  workshopUrl?: string;
+  error?: string;
+  needsToAcceptAgreement?: boolean;
 }
 
 export interface ElectronBridge {
   isDesktop: boolean;
   platform: string;
-  selectModFolder: () => Promise<string | null>;
-  selectPreviewImage: () => Promise<{ path: string; size: number; dataUrl: string } | null>;
-  selectSteamCmdExecutable: () => Promise<string | null>;
-  scanModFolder: (folderPath: string) => Promise<{
-    folderPath: string;
-    folderName: string;
-    totalSize: number;
-    fileCount: number;
-    files: ScannedModFile[];
-    detectedManifest?: Record<string, unknown> | null;
-    detectedPreviewPath?: string | null;
-  }>;
-  publishWorkshopItem: (payload: DesktopPublishRequest) => Promise<{
-    success: boolean;
-    publishedFileId?: string;
-    workshopUrl?: string;
-    error?: string;
-  }>;
+  selectModFolder: (language?: Language) => Promise<string | null>;
+  selectPreviewImage: (language?: Language) => Promise<{ path: string; size: number; dataUrl: string } | null>;
+  getPathForFile: (file: File) => string;
+  scanModFolder: (folderPath: string, language?: Language) => Promise<ModFolderSummary>;
+  publishWorkshopItem: (payload: DesktopPublishRequest) => Promise<PublishResult>;
   openExternalUrl: (url: string) => Promise<void>;
   onPublishLog: (callback: (line: string) => void) => () => void;
 }
